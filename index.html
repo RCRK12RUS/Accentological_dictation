@@ -147,7 +147,63 @@
             background: white;
             text-align: center;
         }
-        .start-btn, .ctrl, .download-btn, .restart-btn {
+        
+        /* Чекбокс согласия */
+        .consent-group {
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 300px;
+        }
+        .consent-group input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #2e7d32;
+        }
+        .consent-group label {
+            font-size: 0.8rem;
+            color: #5a3e2b;
+            cursor: pointer;
+            text-align: left;
+            line-height: 1.3;
+        }
+        .consent-group label a {
+            color: #8b3c2a;
+            text-decoration: underline;
+        }
+        
+        .start-btn {
+            background: #2e7d32;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 10px 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #1b5e20;
+            transition: 0.05s linear;
+            margin: 6px 4px;
+            color: white;
+        }
+        .start-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #1b5e20;
+        }
+        .start-btn.disabled, .start-btn:disabled {
+            background: #9e9e9e;
+            box-shadow: 0 3px 0 #757575;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .start-btn.disabled:active, .start-btn:disabled:active {
+            transform: none;
+        }
+        
+        .ctrl, .download-btn, .restart-btn {
             border: none;
             font-size: 1rem;
             font-weight: bold;
@@ -158,15 +214,15 @@
             transition: 0.05s linear;
             margin: 6px 4px;
         }
-        .start-btn:active, .ctrl:active, .download-btn:active, .restart-btn:active {
+        .ctrl:active, .download-btn:active, .restart-btn:active {
             transform: translateY(2px);
             box-shadow: 0 1px 0 #462e1a;
         }
-        .start-btn { background: #2e7d32; color: white; box-shadow: 0 3px 0 #1b5e20; }
         .ctrl { background: #7b5a3c; color: #fff1cf; }
         .finish-btn { background: #aa4c2c; }
         .download-btn { background: #7b5a3c; color: #fff1cf; }
-        .restart-btn { background: #2e7d32; color: white; }
+        .restart-btn { background: #2e7d32; color: white; box-shadow: 0 3px 0 #1b5e20; }
+        
         .control-buttons {
             display: flex;
             flex-wrap: wrap;
@@ -231,6 +287,7 @@
             .game-container { padding: 12px 10px 18px; }
             .word-main { font-size: 1.7rem; }
             .clickable-letter { padding: 2px 5px; }
+            .consent-group label { font-size: 0.7rem; }
         }
     </style>
 </head>
@@ -246,7 +303,13 @@
             <h2>📝 ВВЕДИТЕ ДАННЫЕ</h2>
             <div class="name-input-group"><label>ИМЯ</label><input type="text" id="firstName" placeholder="Например: Анна"></div>
             <div class="name-input-group"><label>ФАМИЛИЯ</label><input type="text" id="lastName" placeholder="Например: Петрова"></div>
-            <button class="start-btn" id="startGameBtn">🎓 НАЧАТЬ ДИКТАНТ</button>
+            
+            <div class="consent-group">
+                <input type="checkbox" id="consentCheckbox">
+                <label for="consentCheckbox">Я согласен(на) на <a href="#" id="privacyLink">обработку персональных данных</a></label>
+            </div>
+            
+            <button class="start-btn" id="startGameBtn" disabled>🎓 НАЧАТЬ ДИКТАНТ</button>
         </div>
     </div>
 
@@ -276,7 +339,7 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
 (function(){
-    // ====================
+    
     var allowedDomains = ['rcrk12rus.github.io', 'localhost', '127.0.0.1'];
     var host = window.location.hostname;
     var isAllowed = false;
@@ -290,18 +353,48 @@
         throw new Error('Domain not allowed');
     }
     
-    // ====================
+    
     document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; });
     document.addEventListener('selectstart', function(e){ e.preventDefault(); return false; });
     document.addEventListener('copy', function(e){ e.preventDefault(); return false; });
     
-    // ====================
+
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAvdccbS-DrBaecG8oCdRfoCz-H3JOw9hLx6f-qtdHLhU4YFIa0r__RawD5PPXZXBN0w/exec";
     
     let totalTests = localStorage.getItem('accentTotal');
     totalTests = totalTests ? parseInt(totalTests)+1 : 1;
     localStorage.setItem('accentTotal', totalTests);
     document.getElementById('statsCounter').innerHTML = '📊 тестов: ' + totalTests;
+    
+
+    const consentCheckbox = document.getElementById('consentCheckbox');
+    const startBtn = document.getElementById('startGameBtn');
+    const firstNameInput = document.getElementById('firstName');
+    const lastNameInput = document.getElementById('lastName');
+    
+    function checkFormValidity() {
+        const firstName = firstNameInput.value.trim();
+        const lastName = lastNameInput.value.trim();
+        const isConsentGiven = consentCheckbox.checked;
+        
+        if(firstName && lastName && isConsentGiven){
+            startBtn.disabled = false;
+            startBtn.classList.remove('disabled');
+        } else {
+            startBtn.disabled = true;
+            startBtn.classList.add('disabled');
+        }
+    }
+    
+    firstNameInput.addEventListener('input', checkFormValidity);
+    lastNameInput.addEventListener('input', checkFormValidity);
+    consentCheckbox.addEventListener('change', checkFormValidity);
+    
+    // Ссылка на политику обработки (можно заменить на реальную)
+    document.getElementById('privacyLink').addEventListener('click', function(e){
+        e.preventDefault();
+        alert('Политика обработки персональных данных\n\nВаши имя и фамилия используются только для формирования сертификата и сохранения результатов. Нажимая «Согласен», вы даёте согласие на обработку указанных данных.');
+    });
     
     const wordsData = [
         { raw: "мастерскИ", category: "" }, { raw: "оптОвый", category: "" }, { raw: "квартАл", category: "" }, { raw: "щавЕль", category: "" }, { raw: "бралА", category: "" }, { raw: "закУпорить", category: "" }, { raw: "каталОг", category: "" }, { raw: "баловАть", category: "" }, { raw: "добычА", category: "" }, { raw: "нАчал", category: "" }, { raw: "срЕдства", category: "" }, { raw: "досУг", category: "" }, { raw: "прИняли", category: "" }, { raw: "тОрты", category: "" }, { raw: "крЕмы", category: "" }, { raw: "завИдно", category: "" }, { raw: "экспЕрт", category: "" }, { raw: "облегчИть", category: "" }, { raw: "мышлЕние", category: "" }, { raw: "начАть", category: "" }, { raw: "симмЕтрия", category: "" }, { raw: "бензопровОд", category: "" }, { raw: "позвонИт", category: "" }, { raw: "слИвовый", category: "" }, { raw: "тУфля", category: "" }, { raw: "танцОвщица", category: "" }, { raw: "христианИн", category: "" }, { raw: "красИвее", category: "" }, { raw: "договОр", category: "" }, { raw: "принУдить", category: "" }, { raw: "включИт", category: "" }, { raw: "свЁкла", category: "" }, { raw: "ходАтайство", category: "" }, { raw: "жалюзИ", category: "" },
@@ -335,7 +428,7 @@
     const nameDiv=document.getElementById("nameScreen"), gameDiv=document.getElementById("gameInterface"), finalDiv=document.getElementById("finalScreen");
     const wordBox=document.getElementById("wordBox"), scoreSpan=document.getElementById("scoreDisplay"), idxSpan=document.getElementById("currentIdxDisplay"), totalSpan=document.getElementById("totalCount");
     const nextBtn=document.getElementById("nextBtn"), finishBtn=document.getElementById("finishBtn"), infoMsg=document.getElementById("infoMessage"), hintDiv=document.getElementById("extraHint");
-    const startBtn=document.getElementById("startGameBtn"), downloadBtn=document.getElementById("downloadCertBtn"), restartBtn=document.getElementById("restartFromFinalBtn");
+    const downloadBtn=document.getElementById("downloadCertBtn"), restartBtn=document.getElementById("restartFromFinalBtn");
     const vowels=new Set(['А','Е','Ё','И','О','У','Ы','Э','Ю','Я']);
     
     async function saveToGoogleSheets(scoreValue, totalValue, percentValue) {
@@ -481,6 +574,10 @@
             alert("Введите имя и фамилию");
             return;
         }
+        if(!consentCheckbox.checked){
+            alert("Необходимо согласие на обработку персональных данных");
+            return;
+        }
         userName = firstName;
         userLastName = lastName;
         gameWords = getRandomWords(30);
@@ -509,13 +606,19 @@
         nameDiv.classList.remove("hidden");
         document.getElementById("firstName").value = "";
         document.getElementById("lastName").value = "";
+        consentCheckbox.checked = false;
+        checkFormValidity();
     }
     
-    startBtn.onclick = startGame;
+    // Назначаем обработчики
+    document.getElementById("startGameBtn").onclick = startGame;
     nextBtn.onclick = nextWordStep;
     finishBtn.onclick = finishGame;
     downloadBtn.onclick = downloadCertificate;
     restartBtn.onclick = fullReset;
+    
+    // Инициализация формы
+    checkFormValidity();
 })();
 </script>
 </body>
