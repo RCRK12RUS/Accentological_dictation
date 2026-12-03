@@ -3,434 +3,974 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Акцентологический диктант | ГБУК РМЭ "РЦРК"</title>
+    <title>Акцентологический диктант | ГБУК РМЭ «РЦРК»</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-primary: #162e22;
+            --bg-secondary: #224433;
+            --card-bg: #fffdf7;
+            --card-inner: #fbf3e4;
+            --accent-red: #8b3324;
+            --accent-gold: #c59648;
+            --accent-gold-dark: #9e732b;
+            --accent-green: #266b32;
+            --accent-green-dark: #184720;
+            --text-dark: #2c2117;
+            --text-muted: #6e5844;
+            --letter-bg: #f0e1c6;
+            --letter-border: #d9be91;
+        }
+
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
             -webkit-user-select: none;
         }
+
         body {
             margin: 0;
-            padding: 12px;
-            background: #1f3b2c;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding: 16px;
+            background: radial-gradient(circle at top, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+            color: var(--text-dark);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+
         .game-container {
             width: 100%;
-            max-width: 750px;
+            max-width: 720px;
             margin: 0 auto;
-            background: #fffcf0;
-            border-radius: 40px;
-            padding: 16px 14px 24px;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.3);
-            border-bottom: 5px solid #bc8f4b;
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 24px 20px 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(197, 150, 72, 0.4);
+            border-bottom: 6px solid var(--accent-gold);
+            position: relative;
+            overflow: hidden;
         }
+
+        /* Декоративный орнамент сверху */
+        .game-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold), var(--accent-green), var(--accent-gold), var(--accent-red));
+        }
+
         .header {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
+
         h1 {
-            font-size: 1.6rem;
-            margin: 0 0 4px;
-            color: #8b3c2a;
-            font-family: 'Georgia', serif;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(1.7rem, 5vw, 2.3rem);
+            font-weight: 700;
+            margin: 4px 0 8px;
+            color: var(--accent-red);
+            letter-spacing: 0.5px;
+            line-height: 1.1;
         }
+
         .subheader {
-            font-size: 0.7rem;
-            background: #f7e9cf;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #f5e8cf;
+            border: 1px solid #e3cea8;
             display: inline-block;
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 40px;
-            color: #5a3e2b;
+            color: var(--text-muted);
         }
+
+        /* Экран регистрации */
+        .name-screen {
+            text-align: center;
+            padding: 10px 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .name-screen h2 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            max-width: 500px;
+            margin: 0 auto 18px;
+        }
+
+        .name-input-group {
+            text-align: left;
+        }
+
+        .name-input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            padding-left: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .name-input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--text-dark);
+            border: 2px solid #dfd0b8;
+            border-radius: 16px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .name-input-group input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 4px rgba(197, 150, 72, 0.18);
+        }
+
+        /* Выбор режима */
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 18px;
+            max-width: 420px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 2px solid #dfd0b8;
+            background: #fff;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            border-color: var(--accent-gold);
+            background: #fdf5e4;
+            color: var(--text-dark);
+            box-shadow: 0 3px 10px rgba(197, 150, 72, 0.2);
+        }
+
+        /* Чекбокс согласия */
+        .consent-group {
+            margin: 16px auto 22px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 10px;
+            max-width: 420px;
+            background: #f9f2e4;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid #eadbc0;
+        }
+
+        .consent-group input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--accent-green);
+            flex-shrink: 0;
+        }
+
+        .consent-group label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: left;
+            line-height: 1.35;
+        }
+
+        .consent-group label a {
+            color: var(--accent-red);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        /* Игровая панель */
         .score-panel {
-            background: #2c241a;
-            border-radius: 60px;
-            padding: 8px 16px;
+            background: #281f17;
+            border-radius: 20px;
+            padding: 12px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #ffdfaa;
-            margin: 12px 0 18px;
-            font-size: 0.9rem;
-            flex-wrap: wrap;
+            color: #f7dfb4;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            gap: 10px;
+        }
+
+        .stat-pill {
+            display: flex;
+            align-items: center;
             gap: 8px;
         }
+
         .score-box {
-            background: #00000066;
-            padding: 2px 16px;
-            border-radius: 40px;
-            font-size: 1.5rem;
-            font-weight: bold;
-            font-family: monospace;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffd97d;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 800;
         }
+
+        .streak-badge {
+            background: #8b3324;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .streak-badge.pop {
+            transform: scale(1.18);
+        }
+
+        /* Прогресс-бар */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #eadbc0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-green));
+            border-radius: 10px;
+            transition: width 0.35s ease;
+        }
+
+        /* Карточка слова */
         .word-card {
-            background: #fef2df;
-            border-radius: 32px;
-            padding: 20px 10px;
+            background: var(--card-inner);
+            border-radius: 26px;
+            padding: 28px 14px;
             margin: 12px 0;
             text-align: center;
-            box-shadow: inset 0 0 0 2px #ffefb0, 0 6px 16px rgba(0,0,0,0.1);
-            min-height: 150px;
+            border: 2px solid #ebd9b9;
+            box-shadow: 0 8px 20px rgba(44, 33, 23, 0.06);
+            min-height: 185px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            transition: all 0.25s ease;
+            position: relative;
         }
+
+        .word-card.correct {
+            background: #e7f6ea;
+            border-color: #388e3c;
+            box-shadow: 0 8px 24px rgba(56, 142, 60, 0.18);
+        }
+
+        .word-card.wrong {
+            background: #fdebec;
+            border-color: #c62828;
+            box-shadow: 0 8px 24px rgba(198, 40, 40, 0.18);
+            animation: shake 0.35s ease;
+        }
+
+        .badges-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
         .word-category {
-            font-size: 0.7rem;
-            background: #d9cbab;
-            display: inline-block;
+            font-size: 0.75rem;
+            background: #e6d3b1;
             padding: 4px 12px;
-            border-radius: 40px;
-            color: #3b2a1a;
-            margin-bottom: 12px;
-            font-weight: bold;
-        }
-        .word-main {
-            font-size: clamp(1.6rem, 8vw, 2.5rem);
+            border-radius: 20px;
+            color: #4a3520;
             font-weight: 800;
-            font-family: 'Courier New', monospace;
-            letter-spacing: 1px;
-            word-break: break-all;
-            overflow-wrap: anywhere;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .word-note {
+            font-size: 0.78rem;
+            background: #fff;
+            border: 1px solid #d9c39e;
+            padding: 3px 12px;
+            border-radius: 20px;
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+
+        .word-main {
+            font-size: clamp(1.5rem, 6.5vw, 2.4rem);
+            font-weight: 800;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 4px;
-            padding: 0 4px;
+            align-items: center;
+            gap: 5px;
+            padding: 4px;
+            line-height: 1.2;
         }
+
+        .letter-unit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 48px;
+            padding: 0 6px;
+            border-radius: 12px;
+            color: var(--text-dark);
+        }
+
         .clickable-letter {
-            display: inline-block;
             cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 16px;
-            background: rgba(210, 180, 120, 0.25);
-            transition: 0.05s linear;
+            background: var(--letter-bg);
+            border: 2px solid var(--letter-border);
+            box-shadow: 0 3px 0 #cbb082;
+            transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.1s ease;
         }
+
+        @media (hover: hover) {
+            .clickable-letter:hover {
+                background: #e8cfa3;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 0 #bfa06e;
+            }
+        }
+
         .clickable-letter:active {
-            background: #c8b67a;
-            transform: scale(0.96);
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #cbb082;
         }
-        .word-card.correct { background: #cdeccd; box-shadow: 0 0 0 3px #2b6e2f; }
-        .word-card.wrong { background: #f3cfd4; box-shadow: 0 0 0 3px #b12a2a; }
-        .name-screen {
+
+        .clickable-letter.is-correct-choice {
+            background: #2e7d32 !important;
+            border-color: #1b5e20 !important;
+            color: #ffffff !important;
+            box-shadow: 0 3px 0 #1b5e20 !important;
+            transform: scale(1.08);
+        }
+
+        .clickable-letter.is-wrong-choice {
+            background: #c62828 !important;
+            border-color: #8e0000 !important;
+            color: #ffffff !important;
+            box-shadow: 0 3px 0 #8e0000 !important;
+        }
+
+        .clickable-letter.disabled-letter {
+            pointer-events: none;
+            cursor: default;
+            opacity: 0.75;
+        }
+
+        .clickable-letter.is-correct-choice.disabled-letter,
+        .clickable-letter.is-wrong-choice.disabled-letter {
+            opacity: 1;
+        }
+
+        /* Сообщения и подсказки */
+        .info-message {
+            background: #f2e4ca;
+            border: 1px solid #e2cfa9;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
             text-align: center;
-            padding: 20px 8px;
-        }
-        .name-screen h2 {
-            font-size: 1.4rem;
-            color: #8b3c2a;
-        }
-        .name-input-group {
-            margin-bottom: 20px;
-        }
-        .name-input-group label {
-            display: block;
-            font-weight: bold;
-            color: #5a3e2b;
-            margin-bottom: 6px;
-        }
-        .name-input-group input {
-            width: 90%;
-            max-width: 260px;
-            padding: 12px;
-            font-size: 1rem;
-            border: 2px solid #bc8f4b;
-            border-radius: 60px;
-            background: white;
-            text-align: center;
-        }
-        
-        /* Чекбокс согласия */
-        .consent-group {
-            margin: 20px auto;
+            margin-top: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            min-height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            max-width: 300px;
         }
-        .consent-group input {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            accent-color: #2e7d32;
+
+        .extra-hint {
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 8px;
+            min-height: 22px;
+            font-weight: 600;
         }
-        .consent-group label {
-            font-size: 0.8rem;
-            color: #5a3e2b;
-            cursor: pointer;
-            text-align: left;
-            line-height: 1.3;
-        }
-        .consent-group label a {
-            color: #8b3c2a;
-            text-decoration: underline;
-        }
-        
-        .start-btn {
-            background: #2e7d32;
+
+        /* Кнопки */
+        .btn {
             border: none;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 60px;
-            padding: 10px 20px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 800;
+            border-radius: 16px;
+            padding: 13px 24px;
             cursor: pointer;
-            box-shadow: 0 3px 0 #1b5e20;
-            transition: 0.05s linear;
-            margin: 6px 4px;
-            color: white;
+            transition: all 0.12s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        .start-btn:active {
+
+        .btn:active {
             transform: translateY(2px);
-            box-shadow: 0 1px 0 #1b5e20;
         }
-        .start-btn.disabled, .start-btn:disabled {
-            background: #9e9e9e;
-            box-shadow: 0 3px 0 #757575;
+
+        .start-btn {
+            background: var(--accent-green);
+            color: #fff;
+            box-shadow: 0 4px 0 var(--accent-green-dark);
+            width: 100%;
+            max-width: 300px;
+            font-size: 1.05rem;
+        }
+
+        .start-btn:disabled {
+            background: #b5b0a8;
+            box-shadow: 0 4px 0 #8c8780;
             cursor: not-allowed;
-            opacity: 0.6;
-        }
-        .start-btn.disabled:active, .start-btn:disabled:active {
+            opacity: 0.7;
             transform: none;
         }
-        
-        .ctrl, .download-btn, .restart-btn {
-            border: none;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 60px;
-            padding: 10px 20px;
-            cursor: pointer;
-            box-shadow: 0 3px 0 #462e1a;
-            transition: 0.05s linear;
-            margin: 6px 4px;
-        }
-        .ctrl:active, .download-btn:active, .restart-btn:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 #462e1a;
-        }
-        .ctrl { background: #7b5a3c; color: #fff1cf; }
-        .finish-btn { background: #aa4c2c; }
-        .download-btn { background: #7b5a3c; color: #fff1cf; }
-        .restart-btn { background: #2e7d32; color: white; box-shadow: 0 3px 0 #1b5e20; }
-        
+
         .control-buttons {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 12px;
-            margin: 18px 0 8px;
+            margin: 18px 0 6px;
         }
-        .info-message {
-            background: #eadbba;
-            border-radius: 40px;
-            padding: 8px;
-            font-size: 0.85rem;
-            text-align: center;
+
+        .ctrl {
+            background: #785638;
+            color: #fff6e5;
+            box-shadow: 0 4px 0 #4d3520;
+            min-width: 160px;
+        }
+
+        .ctrl.ready-next {
+            background: var(--accent-green);
+            box-shadow: 0 4px 0 var(--accent-green-dark);
+            animation: pulseBtn 1.5s infinite;
+        }
+
+        .finish-btn {
+            background: #a64429;
+            color: #fff;
+            box-shadow: 0 4px 0 #6b2815;
+        }
+
+        .download-btn {
+            background: var(--accent-gold-dark);
+            color: #fff;
+            box-shadow: 0 4px 0 #664816;
+        }
+
+        .restart-btn {
+            background: var(--accent-green);
+            color: #fff;
+            box-shadow: 0 4px 0 var(--accent-green-dark);
+        }
+
+        .review-btn {
+            background: #f2e4ca;
+            color: var(--text-dark);
+            border: 1px solid #d4bc94;
+            box-shadow: 0 3px 0 #cbb082;
             margin-top: 12px;
-            font-weight: bold;
+            font-size: 0.88rem;
+            padding: 10px 18px;
         }
-        .extra-hint {
-            font-size: 0.75rem;
-            text-align: center;
-            color: #7a5a3a;
-            margin-top: 8px;
-        }
+
+        /* Сертификат */
         .certificate {
-            background: #fff8e7;
-            border: 8px double #bc8f4b;
-            border-radius: 20px;
-            padding: 18px 12px;
-            margin: 15px 0;
+            background: linear-gradient(135deg, #fffdf5 0%, #fbf0d9 100%);
+            border: 3px solid var(--accent-gold);
+            outline: 6px double var(--accent-gold);
+            outline-offset: -10px;
+            border-radius: 16px;
+            padding: 28px 20px 24px;
+            margin: 12px auto 20px;
             position: relative;
+            max-width: 560px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         }
-        .certificate h3 { font-size: 1rem; margin: 0 0 4px; color: #8b3c2a; }
-        .cert-title { font-size: 1.2rem; font-weight: bold; border-bottom: 2px solid #d4a017; display: inline-block; margin-bottom: 12px; }
-        .recipient { font-size: 1.3rem; font-weight: bold; color: #8b3c2a; margin: 12px 0; word-break: break-word; }
-        .score-text { font-size: 0.8rem; margin: 8px 0; }
-        .score-value { font-size: 1.3rem; font-weight: bold; color: #d4a017; }
-        .org-name, .year { font-size: 0.7rem; }
+
+        .cert-header-org {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .certificate h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--accent-red);
+            letter-spacing: 2px;
+        }
+
+        .cert-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--accent-gold);
+            display: inline-block;
+            padding-bottom: 4px;
+            margin-bottom: 14px;
+        }
+
+        .cert-body-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 4px 0;
+        }
+
+        .recipient {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            margin: 8px 0 12px;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        .score-text {
+            font-size: 0.9rem;
+            margin: 8px 0;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .score-value {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent-green);
+        }
+
+        .cert-grade {
+            display: inline-block;
+            background: rgba(197, 150, 72, 0.2);
+            border: 1px solid var(--accent-gold);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            margin: 6px 0 12px;
+        }
+
+        .cert-footer {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
         .real-stamp {
             position: absolute;
-            bottom: 10px;
-            right: 12px;
-            width: 60px;
-            height: 60px;
+            bottom: 14px;
+            right: 18px;
+            width: 72px;
+            height: 72px;
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
-            opacity: 0.9;
+            opacity: 0.88;
+            pointer-events: none;
         }
-        .hidden { display: none; }
+
+        /* Список ошибок */
+        .mistakes-box {
+            max-width: 560px;
+            margin: 14px auto 0;
+            background: #fbf3e4;
+            border: 1px solid #e2cfa9;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: left;
+        }
+
+        .mistakes-box h4 {
+            margin: 0 0 10px;
+            color: var(--accent-red);
+            font-size: 0.95rem;
+        }
+
+        .mistake-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 10px;
+            border-bottom: 1px dashed #dcc6a0;
+            font-size: 0.9rem;
+        }
+
+        .mistake-item:last-child {
+            border-bottom: none;
+        }
+
+        .mistake-right {
+            font-weight: 800;
+            color: var(--accent-green);
+        }
+
+        /* Модальное окно политики */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 10000;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 440px;
+            width: 100%;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            text-align: left;
+        }
+
+        .modal-card h3 {
+            margin-top: 0;
+            color: var(--accent-red);
+        }
+
+        .modal-card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
         .stats-counter {
             position: fixed;
-            bottom: 6px;
-            right: 6px;
-            font-size: 0.6rem;
-            background: rgba(0,0,0,0.4);
-            padding: 2px 8px;
+            bottom: 8px;
+            right: 10px;
+            font-size: 0.68rem;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 3px 10px;
             border-radius: 20px;
-            color: #ccc;
+            color: #e0d6c3;
             pointer-events: none;
             z-index: 999;
         }
-        @media (max-width: 480px) {
-            .game-container { padding: 12px 10px 18px; }
-            .word-main { font-size: 1.7rem; }
-            .clickable-letter { padding: 2px 5px; }
-            .consent-group label { font-size: 0.7rem; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        @keyframes pulseBtn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @media (max-width: 540px) {
+            body { padding: 10px; }
+            .game-container { padding: 18px 14px 22px; border-radius: 24px; }
+            .form-grid { grid-template-columns: 1fr; gap: 10px; }
+            .letter-unit { min-width: 26px; height: 40px; padding: 0 4px; border-radius: 9px; }
+            .word-main { gap: 3px; }
+            .score-panel { font-size: 0.8rem; padding: 10px 12px; }
+            .real-stamp { width: 56px; height: 56px; right: 10px; bottom: 10px; }
         }
     </style>
 </head>
 <body>
+
 <div class="game-container">
     <div class="header">
         <h1>📖 АКЦЕНТОЛОГИЧЕСКИЙ ДИКТАНТ</h1>
         <div class="subheader">ГБУК РМЭ «Республиканский центр русской культуры»</div>
     </div>
 
-    <div id="nameScreen">
-        <div class="name-screen">
-            <h2>📝 ВВЕДИТЕ ДАННЫЕ</h2>
-            <div class="name-input-group"><label>ИМЯ</label><input type="text" id="firstName" placeholder="Например: Анна"></div>
-            <div class="name-input-group"><label>ФАМИЛИЯ</label><input type="text" id="lastName" placeholder="Например: Петрова"></div>
-            
-            <div class="consent-group">
-                <input type="checkbox" id="consentCheckbox">
-                <label for="consentCheckbox">Я согласен(на) на <a href="#" id="privacyLink">обработку персональных данных</a></label>
+    <!-- ЭКРАН 1: ВВОД ДАННЫХ -->
+    <div id="nameScreen" class="name-screen">
+        <h2>Регистрация участника</h2>
+        <div class="form-grid">
+            <div class="name-input-group">
+                <label for="firstName">Имя</label>
+                <input type="text" id="firstName" placeholder="Например: Анна" autocomplete="given-name">
             </div>
-            
-            <button class="start-btn" id="startGameBtn" disabled>🎓 НАЧАТЬ ДИКТАНТ</button>
+            <div class="name-input-group">
+                <label for="lastName">Фамилия</label>
+                <input type="text" id="lastName" placeholder="Например: Петрова" autocomplete="family-name">
+            </div>
         </div>
+
+        <div class="mode-selector" role="group" aria-label="Выбор количества слов">
+            <button type="button" class="mode-btn" data-count="15">⚡ Экспресс (15 слов)</button>
+            <button type="button" class="mode-btn active" data-count="30">🎓 Полный (30 слов)</button>
+        </div>
+
+        <div class="consent-group">
+            <input type="checkbox" id="consentCheckbox">
+            <label for="consentCheckbox">Я согласен(на) на <a href="#" id="privacyLink">обработку персональных данных</a> для формирования именного сертификата</label>
+        </div>
+
+        <button class="btn start-btn" id="startGameBtn" disabled>🎓 НАЧАТЬ ДИКТАНТ</button>
     </div>
 
+    <!-- ЭКРАН 2: ИГРА -->
     <div id="gameInterface" class="hidden">
         <div class="score-panel">
-            <span>🏅 ПРАВИЛЬНЫЕ ОТВЕТЫ</span>
-            <span class="score-box" id="scoreDisplay">0</span>
-            <span>📌 СЛОВО <span id="currentIdxDisplay">1</span> / <span id="totalCount"></span></span>
+            <div class="stat-pill">
+                <span>🏅 БАЛЛЫ:</span>
+                <span class="score-box" id="scoreDisplay">0</span>
+            </div>
+            <div id="streakBadge" class="streak-badge hidden">🔥 Серия: 0</div>
+            <div class="stat-pill">
+                <span>📌 СЛОВО <span id="currentIdxDisplay">1</span> / <span id="totalCount">30</span></span>
+            </div>
         </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
         <div class="word-card" id="wordBox"></div>
-        <div class="control-buttons">
-            <button class="ctrl" id="nextBtn">➡️ СЛЕДУЮЩЕЕ</button>
-            <button class="ctrl finish-btn" id="finishBtn">🏁 ЗАВЕРШИТЬ</button>
-        </div>
-        <div id="infoMessage" class="info-message">👇 нажми на УДАРНУЮ гласную</div>
+
+        <div id="infoMessage" class="info-message">👇 Нажмите на УДАРНУЮ гласную букву</div>
         <div id="extraHint" class="extra-hint"></div>
+
+        <div class="control-buttons">
+            <button class="btn ctrl" id="nextBtn">➡️ СЛЕДУЮЩЕЕ</button>
+            <button class="btn finish-btn" id="finishBtn">🏁 ЗАВЕРШИТЬ</button>
+        </div>
     </div>
 
+    <!-- ЭКРАН 3: ФИНАЛ И СЕРТИФИКАТ -->
     <div id="finalScreen" class="hidden">
-        <div style="text-align:center"><div id="certificateContainer"></div>
-        <button class="download-btn" id="downloadCertBtn">📸 СКАЧАТЬ СЕРТИФИКАТ</button>
-        <button class="restart-btn" id="restartFromFinalBtn">🔄 НОВАЯ ИГРА</button></div>
+        <div style="text-align:center">
+            <div id="certificateContainer"></div>
+            <div class="control-buttons">
+                <button class="btn download-btn" id="downloadCertBtn">📸 СКАЧАТЬ СЕРТИФИКАТ</button>
+                <button class="btn restart-btn" id="restartFromFinalBtn">🔄 ПРОЙТИ ЕЩЁ РАЗ</button>
+            </div>
+            <div id="mistakesWrapper" class="hidden">
+                <button class="btn review-btn" id="toggleMistakesBtn">📋 Посмотреть работу над ошибками</button>
+                <div id="mistakesList" class="mistakes-box hidden"></div>
+            </div>
+        </div>
     </div>
 </div>
+
+<!-- Модальное окно ПДн -->
+<div id="privacyModal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <h3>Политика обработки персональных данных</h3>
+        <p>Указанные вами имя и фамилия используются исключительно для формирования именного электронного сертификата участника и ведения обезличенной статистики прохождения акции в ГБУК РМЭ «Республиканский центр русской культуры».</p>
+        <p>Нажимая галочку согласия, вы подтверждаете достоверность введённых данных.</p>
+        <div style="text-align: right; margin-top: 16px;">
+            <button class="btn start-btn" id="closeModalBtn" style="max-width: 140px; padding: 10px;">Понятно</button>
+        </div>
+    </div>
+</div>
+
 <div class="stats-counter" id="statsCounter">📊 тестов: 1</div>
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
-(function(){
-    
-    var allowedDomains = ['rcrk12rus.github.io', 'localhost', '127.0.0.1'];
-    var host = window.location.hostname;
-    var isAllowed = false;
-    for(var i=0;i<allowedDomains.length;i++){
-        if(host === allowedDomains[i] || host.indexOf(allowedDomains[i]+':')===0){
-            isAllowed=true; break;
-        }
-    }
-    if(!isAllowed){
-        document.body.innerHTML='<div style="text-align:center;padding:50px;color:#fff;background:#1f3b2c;min-height:100vh"><h1>🔒 Доступ ограничен</h1><p>Этот сайт работает только на официальном домене.</p></div>';
+(function() {
+    // Проверка домена
+    const allowedDomains = ['rcrk12rus.github.io', 'localhost', '127.0.0.1'];
+    const host = window.location.hostname;
+    const isAllowed = allowedDomains.some(d => host === d || host.startsWith(d + ':'));
+    if (!isAllowed) {
+        document.body.innerHTML = '<div style="text-align:center;padding:50px;color:#fff;background:#162e22;min-height:100vh"><h1>🔒 Доступ ограничен</h1><p>Этот ресурс работает только на официальном домене ГБУК РМЭ «РЦРК».</p></div>';
         throw new Error('Domain not allowed');
     }
-    
-    
-    document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; });
-    document.addEventListener('selectstart', function(e){ e.preventDefault(); return false; });
-    document.addEventListener('copy', function(e){ e.preventDefault(); return false; });
-    
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
 
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAvdccbS-DrBaecG8oCdRfoCz-H3JOw9hLx6f-qtdHLhU4YFIa0r__RawD5PPXZXBN0w/exec";
-    
-    let totalTests = localStorage.getItem('accentTotal');
-    totalTests = totalTests ? parseInt(totalTests)+1 : 1;
-    localStorage.setItem('accentTotal', totalTests);
-    document.getElementById('statsCounter').innerHTML = '📊 тестов: ' + totalTests;
-    
 
-    const consentCheckbox = document.getElementById('consentCheckbox');
-    const startBtn = document.getElementById('startGameBtn');
-    const firstNameInput = document.getElementById('firstName');
-    const lastNameInput = document.getElementById('lastName');
-    
-    function checkFormValidity() {
-        const firstName = firstNameInput.value.trim();
-        const lastName = lastNameInput.value.trim();
-        const isConsentGiven = consentCheckbox.checked;
-        
-        if(firstName && lastName && isConsentGiven){
-            startBtn.disabled = false;
-            startBtn.classList.remove('disabled');
-        } else {
-            startBtn.disabled = true;
-            startBtn.classList.add('disabled');
-        }
-    }
-    
-    firstNameInput.addEventListener('input', checkFormValidity);
-    lastNameInput.addEventListener('input', checkFormValidity);
-    consentCheckbox.addEventListener('change', checkFormValidity);
-    
-    // Ссылка на политику обработки (можно заменить на реальную)
-    document.getElementById('privacyLink').addEventListener('click', function(e){
-        e.preventDefault();
-        alert('Политика обработки персональных данных\n\nВаши имя и фамилия используются только для формирования сертификата и сохранения результатов. Нажимая «Согласен», вы даёте согласие на обработку указанных данных.');
-    });
-    
-    const wordsData = [
-        { raw: "мастерскИ", category: "" }, { raw: "оптОвый", category: "" }, { raw: "квартАл", category: "" }, { raw: "щавЕль", category: "" }, { raw: "бралА", category: "" }, { raw: "закУпорить", category: "" }, { raw: "каталОг", category: "" }, { raw: "баловАть", category: "" }, { raw: "добЫча", category: "" }, { raw: "нАчал", category: "" }, { raw: "срЕдства", category: "" }, { raw: "досУг", category: "" }, { raw: "прИняли", category: "" }, { raw: "тОрты", category: "" }, { raw: "крЕмы", category: "" }, { raw: "завИдно", category: "" }, { raw: "экспЕрт", category: "" }, { raw: "облегчИть", category: "" }, { raw: "мышлЕние", category: "" }, { raw: "начАть", category: "" }, { raw: "симмЕтрия", category: "" }, { raw: "бензопровОд", category: "" }, { raw: "позвонИт", category: "" }, { raw: "слИвовый", category: "" }, { raw: "тУфля", category: "" }, { raw: "танцОвщица", category: "" }, { raw: "христианИн", category: "" }, { raw: "красИвее", category: "" }, { raw: "договОр", category: "" }, { raw: "принУдить", category: "" }, { raw: "включИт", category: "" }, { raw: "свЁкла", category: "" }, { raw: "ходАтайство", category: "" }, { raw: "жалюзИ", category: "" },
-        { raw: "рвалА", category: "" }, { raw: "сиротА", category: "" }, { raw: "чЕрпать", category: "" }, { raw: "Иконопись", category: "" }, { raw: "знАмение", category: "" }, { raw: "ассиметрИя", category: "" }, { raw: "донЕльзя", category: "" }, { raw: "зАгнутый", category: "" }, { raw: "бАрмен", category: "" }, { raw: "щепА", category: "" }, { raw: "поднЯв", category: "" }, { raw: "созЫв", category: "" }, { raw: "плЕсневеть", category: "" }, { raw: "коклЮш", category: "" }, { raw: "зубчАтый", category: "" }, { raw: "крАлась", category: "" }, { raw: "аристокрАтия", category: "" }, { raw: "валовОй", category: "" }, { raw: "грУшевый", category: "" }, { raw: "докумЕнт", category: "" }, { raw: "занятОй (человек)", category: "" }, { raw: "водопровОд", category: "" }, { raw: "бАнты", category: "" }, { raw: "опломбировАть", category: "" }, { raw: "надОлго", category: "" }, { raw: "Игрище", category: "" }, { raw: "ломОта", category: "" }, { raw: "кАтарсис", category: "" }, { raw: "пАхота", category: "" }, { raw: "Отрочество", category: "" }, { raw: "послАла", category: "" }, { raw: "убыстрИть", category: "" }, { raw: "флюорогрАфия", category: "" }, { raw: "сорИт", category: "" },
-        { raw: "ВОвремя", category: "Наречия" }, { raw: "дОверху", category: "Наречия" }, { raw: "зАгодя", category: "Наречия" }, { raw: "дОнизу", category: "Наречия" }, { raw: "Исстари", category: "Наречия" }, { raw: "дочернА", category: "Наречия" }, { raw: "завИдно", category: "Наречия" }, { raw: "ненадОлго", category: "Наречия" }, { raw: "зАсветло", category: "Наречия" }, { raw: "дОсуха", category: "Наречия" }, { raw: "зАтемно", category: "Наречия" }, { raw: "добелА", category: "Наречия" }, { raw: "Издавна", category: "Наречия" }, { raw: "Изредка", category: "Наречия" }, { raw: "мЕльком", category: "Наречия" }, { raw: "навЕрх", category: "Наречия" }, { raw: "задОлго", category: "Наречия" }, { raw: "надОлго", category: "Наречия" }, { raw: "донЕльзя", category: "Наречия" }, { raw: "отчАсти", category: "Наречия" },
-        { raw: "освЕдомишь", category: "Глаголы" }, { raw: "налилА", category: "Глаголы" }, { raw: "дозИровать", category: "Глаголы" }, { raw: "благоволИть", category: "Глаголы" }, { raw: "накренИтся", category: "Глаголы" }, { raw: "бралА", category: "Глаголы" }, { raw: "оклЕить", category: "Глаголы" }, { raw: "варИть", category: "Глаголы" }, { raw: "сверлИт", category: "Глаголы" }, { raw: "взялА", category: "Глаголы" }, { raw: "клАла", category: "Глаголы" }, { raw: "углубИть", category: "Глаголы" }, { raw: "прибылА", category: "Глаголы" }, { raw: "включИшь", category: "Глаголы" }, { raw: "озлОбить", category: "Глаголы" }, { raw: "ворвалАсь", category: "Глаголы" }, { raw: "звонИшь", category: "Глаголы" }, { raw: "ободралА", category: "Глаголы" }, { raw: "воспринЯть", category: "Глаголы" }, { raw: "премИнуть", category: "Глаголы" }, { raw: "воссоздалА", category: "Глаголы" }, { raw: "гналА", category: "Глаголы" }, { raw: "чЕрпать", category: "Глаголы" }, { raw: "отдалА", category: "Глаголы" }, { raw: "укрепИт", category: "Глаголы" }, { raw: "добралА", category: "Глаголы" }, { raw: "ждалА", category: "Глаголы" }, { raw: "опломбировАть", category: "Глаголы" }, { raw: "забронИровать (закрепить)", category: "Глаголы (закрепить)" }, { raw: "снялА", category: "Глаголы" }, { raw: "началА", category: "Глаголы" }, { raw: "закУпорить", category: "Глаголы" }, { raw: "крАла", category: "Глаголы" }, { raw: "занялА", category: "Глаголы" }, { raw: "прИняли", category: "Глаголы" },
-        { raw: "звалА", category: "Глаголы" }, { raw: "исчЕрпать", category: "Глаголы" }, { raw: "кАшлянуть", category: "Глаголы" }, { raw: "лилАсь", category: "Глаголы" }, { raw: "дозвонИтся", category: "Глаголы" }, { raw: "начАть", category: "Глаголы" }, { raw: "облегчИть", category: "Глаголы" }, { raw: "гналАсь", category: "Глаголы" }, { raw: "обнялАсь", category: "Глаголы" }, { raw: "крАлась", category: "Глаголы" }, { raw: "опОшлят", category: "Глаголы" }, { raw: "плЕсневеть", category: "Глаголы" }, { raw: "влилАсь", category: "Глаголы" }, { raw: "плодоносИть", category: "Глаголы" }, { raw: "звонИт", category: "Глаголы" }, { raw: "послАла", category: "Глаголы" }, { raw: "добралАсь", category: "Глаголы" }, { raw: "прИбыл", category: "Глаголы" }, { raw: "жилОсь", category: "Глаголы" }, { raw: "премировАть", category: "Глаголы" }, { raw: "нАчали", category: "Глаголы" }, { raw: "прИнял", category: "Глаголы" }, { raw: "заперЕться", category: "Глаголы" }, { raw: "принялА", category: "Глаголы" }, { raw: "рвалА", category: "Глаголы" }, { raw: "отозвалАсь", category: "Глаголы" }, { raw: "создалА", category: "Глаголы" }, { raw: "тЕплиться", category: "Глаголы" }, { raw: "убралА", category: "Глаголы" }, { raw: "взялАсь", category: "Глаголы" }, { raw: "убыстрИть", category: "Глаголы" }, { raw: "вручИт", category: "Глаголы" }, { raw: "принУдить", category: "Глаголы" }, { raw: "зАнял", category: "Глаголы" }, { raw: "щЁлкать", category: "Глаголы" }, { raw: "забронировАть (покрыть броней)", category: "Глаголы (покрыть броней)" }
+    let totalTests = parseInt(localStorage.getItem('accentTotal') || '0', 10) + 1;
+    localStorage.setItem('accentTotal', totalTests);
+    document.getElementById('statsCounter').textContent = '📊 тестов: ' + totalTests;
+
+    // Исправленный и очищенный от опечаток словарь
+    const rawWordsData = [
+        { raw: "мастерскИ", category: "Наречия" }, { raw: "оптОвый", category: "Прилагательные" }, { raw: "квартАл", category: "Существительные" }, { raw: "щавЕль", category: "Существительные" }, { raw: "бралА", category: "Глаголы" }, { raw: "закУпорить", category: "Глаголы" }, { raw: "каталОг", category: "Существительные" }, { raw: "баловАть", category: "Глаголы" }, { raw: "добЫча", category: "Существительные" }, { raw: "нАчал", category: "Глаголы" }, { raw: "срЕдства", category: "Существительные" }, { raw: "досУг", category: "Существительные" }, { raw: "прИняли", category: "Глаголы" }, { raw: "тОрты", category: "Существительные" }, { raw: "крЕмы", category: "Существительные" }, { raw: "завИдно", category: "Наречия" }, { raw: "экспЕрт", category: "Существительные" }, { raw: "облегчИть", category: "Глаголы" }, { raw: "мышлЕние", category: "Существительные" }, { raw: "начАть", category: "Глаголы" }, { raw: "симмЕтрия", category: "Существительные" }, { raw: "бензопровОд", category: "Существительные" }, { raw: "позвонИт", category: "Глаголы" }, { raw: "слИвовый", category: "Прилагательные" }, { raw: "тУфля", category: "Существительные" }, { raw: "танцОвщица", category: "Существительные" }, { raw: "христианИн", category: "Существительные" }, { raw: "красИвее", category: "Прилагательные" }, { raw: "договОр", category: "Существительные" }, { raw: "принУдить", category: "Глаголы" }, { raw: "включИт", category: "Глаголы" }, { raw: "свЁкла", category: "Существительные" }, { raw: "ходАтайство", category: "Существительные" }, { raw: "жалюзИ", category: "Существительные" },
+        { raw: "рвалА", category: "Глаголы" }, { raw: "сиротА", category: "Существительные" }, { raw: "чЕрпать", category: "Глаголы" }, { raw: "Иконопись", category: "Существительные" }, { raw: "знАмение", category: "Существительные" }, { raw: "асимметрИя", category: "Существительные" }, { raw: "донЕльзя", category: "Наречия" }, { raw: "зАгнутый", category: "Причастия" }, { raw: "бАрмен", category: "Существительные" }, { raw: "щепА", category: "Существительные" }, { raw: "поднЯв", category: "Деепричастия" }, { raw: "созЫв", category: "Существительные" }, { raw: "плЕсневеть", category: "Глаголы" }, { raw: "коклЮш", category: "Существительные" }, { raw: "зубчАтый", category: "Прилагательные" }, { raw: "крАлась", category: "Глаголы" }, { raw: "аристокрАтия", category: "Существительные" }, { raw: "валовОй", category: "Прилагательные" }, { raw: "грУшевый", category: "Прилагательные" }, { raw: "докумЕнт", category: "Существительные" }, { raw: "занятОй (человек)", category: "Прилагательные" }, { raw: "водопровОд", category: "Существительные" }, { raw: "бАнты", category: "Существительные" }, { raw: "опломбировАть", category: "Глаголы" }, { raw: "надОлго", category: "Наречия" }, { raw: "Игрище", category: "Существительные" }, { raw: "ломОта", category: "Существительные" }, { raw: "кАтарсис", category: "Существительные" }, { raw: "пАхота", category: "Существительные" }, { raw: "Отрочество", category: "Существительные" }, { raw: "послАла", category: "Глаголы" }, { raw: "убыстрИть", category: "Глаголы" }, { raw: "флюорогрАфия", category: "Существительные" }, { raw: "сорИт", category: "Глаголы" },
+        { raw: "ВОвремя", category: "Наречия" }, { raw: "дОверху", category: "Наречия" }, { raw: "зАгодя", category: "Наречия" }, { raw: "дОнизу", category: "Наречия" }, { raw: "Исстари", category: "Наречия" }, { raw: "дочернА", category: "Наречия" }, { raw: "ненадОлго", category: "Наречия" }, { raw: "зАсветло", category: "Наречия" }, { raw: "дОсуха", category: "Наречия" }, { raw: "зАтемно", category: "Наречия" }, { raw: "добелА", category: "Наречия" }, { raw: "Издавна", category: "Наречия" }, { raw: "Изредка", category: "Наречия" }, { raw: "мЕльком", category: "Наречия" }, { raw: "навЕрх", category: "Наречия" }, { raw: "задОлго", category: "Наречия" }, { raw: "отчАсти", category: "Наречия" },
+        { raw: "освЕдомишь", category: "Глаголы" }, { raw: "налилА", category: "Глаголы" }, { raw: "дозИровать", category: "Глаголы" }, { raw: "благоволИть", category: "Глаголы" }, { raw: "накренИтся", category: "Глаголы" }, { raw: "оклЕить", category: "Глаголы" }, { raw: "варИть", category: "Глаголы" }, { raw: "сверлИт", category: "Глаголы" }, { raw: "взялА", category: "Глаголы" }, { raw: "клАла", category: "Глаголы" }, { raw: "углубИть", category: "Глаголы" }, { raw: "прибылА", category: "Глаголы" }, { raw: "включИшь", category: "Глаголы" }, { raw: "озлОбить", category: "Глаголы" }, { raw: "ворвалАсь", category: "Глаголы" }, { raw: "звонИшь", category: "Глаголы" }, { raw: "ободралА", category: "Глаголы" }, { raw: "воспринЯть", category: "Глаголы" }, { raw: "премИнуть", category: "Глаголы" }, { raw: "воссоздалА", category: "Глаголы" }, { raw: "гналА", category: "Глаголы" }, { raw: "отдалА", category: "Глаголы" }, { raw: "укрепИт", category: "Глаголы" }, { raw: "добралА", category: "Глаголы" }, { raw: "ждалА", category: "Глаголы" }, { raw: "забронИровать (закрепить)", category: "Глаголы" }, { raw: "снялА", category: "Глаголы" }, { raw: "началА", category: "Глаголы" }, { raw: "крАла", category: "Глаголы" }, { raw: "занялА", category: "Глаголы" }, { raw: "звалА", category: "Глаголы" }, { raw: "исчЕрпать", category: "Глаголы" }, { raw: "кАшлянуть", category: "Глаголы" }, { raw: "лилАсь", category: "Глаголы" }, { raw: "дозвонИтся", category: "Глаголы" }, { raw: "гналАсь", category: "Глаголы" }, { raw: "обнялАсь", category: "Глаголы" }, { raw: "опОшлят", category: "Глаголы" }, { raw: "влилАсь", category: "Глаголы" }, { raw: "плодоносИть", category: "Глаголы" }, { raw: "звонИт", category: "Глаголы" }, { raw: "добралАсь", category: "Глаголы" }, { raw: "прИбыл", category: "Глаголы" }, { raw: "жилОсь", category: "Глаголы" }, { raw: "премировАть", category: "Глаголы" }, { raw: "нАчали", category: "Глаголы" }, { raw: "прИнял", category: "Глаголы" }, { raw: "заперЕться", category: "Глаголы" }, { raw: "принялА", category: "Глаголы" }, { raw: "отозвалАсь", category: "Глаголы" }, { raw: "создалА", category: "Глаголы" }, { raw: "тЕплиться", category: "Глаголы" }, { raw: "убралА", category: "Глаголы" }, { raw: "взялАсь", category: "Глаголы" }, { raw: "вручИт", category: "Глаголы" }, { raw: "зАнял", category: "Глаголы" }, { raw: "щЁлкать", category: "Глаголы" }, { raw: "забронировАть (покрыть броней)", category: "Глаголы" }
     ];
-    
-    function parseWord(raw, cat){
-        let clean = raw.replace(/\([^)]*\)/g, '').trim();
-        let upperWord = clean.toUpperCase();
+
+    const VOWELS = new Set(['А', 'Е', 'Ё', 'И', 'О', 'У', 'Ы', 'Э', 'Ю', 'Я']);
+
+    function parseWord(item) {
+        const noteMatch = item.raw.match(/\(([^)]+)\)/);
+        const note = noteMatch ? noteMatch[1] : "";
+        const clean = item.raw.replace(/\([^)]*\)/g, '').trim();
+        const upperWord = clean.toUpperCase();
+        let correctIndex = -1;
         let correctVowel = "";
-        for(let i=0; i<clean.length; i++){
-            if(clean[i] === clean[i].toUpperCase() && /[АЕЁИОУЫЭЮЯ]/.test(clean[i])){
-                correctVowel = clean[i].toLowerCase();
+
+        for (let i = 0; i < clean.length; i++) {
+            if (clean[i] === clean[i].toUpperCase() && VOWELS.has(clean[i])) {
+                correctIndex = i;
+                correctVowel = clean[i];
                 break;
             }
         }
-        return { display: upperWord, original: clean, correctVowel: correctVowel, category: cat };
+
+        // Формируем красивое слово со знаком ударения (акутом) для подсказки
+        const accentedDisplay = clean
+            .split('')
+            .map((ch, idx) => idx === correctIndex ? ch.toLowerCase() + '\u0301' : ch.toLowerCase())
+            .join('');
+
+        return {
+            key: item.raw.toLowerCase(),
+            display: upperWord,
+            accented: accentedDisplay,
+            correctIndex,
+            correctVowel,
+            category: item.category,
+            note
+        };
     }
-    
-    let dictionary = wordsData.map(w => parseWord(w.raw, w.category));
-    function getRandomWords(cnt){
-        let copy = [...dictionary];
-        for(let i=copy.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [copy[i],copy[j]]=[copy[j],copy[i]]; }
-        return copy.slice(0,cnt);
+
+    // Дедупликация словаря по уникальному ключу (слово + уточнение)
+    const uniqueMap = new Map();
+    rawWordsData.forEach(w => {
+        const parsed = parseWord(w);
+        if (parsed.correctIndex !== -1 && !uniqueMap.has(parsed.key)) {
+            uniqueMap.set(parsed.key, parsed);
+        }
+    });
+    const dictionary = Array.from(uniqueMap.values());
+
+    function getRandomWords(cnt) {
+        const copy = [...dictionary];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy.slice(0, Math.min(cnt, copy.length));
     }
-    
-    let gameWords=[], cur=0, correctCount=0, active=true, answered=false, userName="", userLastName="";
-    const nameDiv=document.getElementById("nameScreen"), gameDiv=document.getElementById("gameInterface"), finalDiv=document.getElementById("finalScreen");
-    const wordBox=document.getElementById("wordBox"), scoreSpan=document.getElementById("scoreDisplay"), idxSpan=document.getElementById("currentIdxDisplay"), totalSpan=document.getElementById("totalCount");
-    const nextBtn=document.getElementById("nextBtn"), finishBtn=document.getElementById("finishBtn"), infoMsg=document.getElementById("infoMessage"), hintDiv=document.getElementById("extraHint");
-    const downloadBtn=document.getElementById("downloadCertBtn"), restartBtn=document.getElementById("restartFromFinalBtn");
-    const vowels=new Set(['А','Е','Ё','И','О','У','Ы','Э','Ю','Я']);
-    
+
+    // Состояние игры
+    let selectedWordCount = 30;
+    let gameWords = [];
+    let mistakes = [];
+    let cur = 0;
+    let correctCount = 0;
+    let streak = 0;
+    let active = false;
+    let answered = false;
+    let userName = "";
+    let userLastName = "";
+
+    // DOM-элементы
+    const nameDiv = document.getElementById("nameScreen");
+    const gameDiv = document.getElementById("gameInterface");
+    const finalDiv = document.getElementById("finalScreen");
+    const wordBox = document.getElementById("wordBox");
+    const scoreSpan = document.getElementById("scoreDisplay");
+    const streakBadge = document.getElementById("streakBadge");
+    const idxSpan = document.getElementById("currentIdxDisplay");
+    const totalSpan = document.getElementById("totalCount");
+    const progressFill = document.getElementById("progressFill");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const infoMsg = document.getElementById("infoMessage");
+    const hintDiv = document.getElementById("extraHint");
+    const consentCheckbox = document.getElementById("consentCheckbox");
+    const startBtn = document.getElementById("startGameBtn");
+    const firstNameInput = document.getElementById("firstName");
+    const lastNameInput = document.getElementById("lastName");
+
+    // Выбор количества слов (15 или 30)
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedWordCount = parseInt(btn.dataset.count, 10);
+        });
+    });
+
+    function checkFormValidity() {
+        const valid = firstNameInput.value.trim().length > 0 &&
+                      lastNameInput.value.trim().length > 0 &&
+                      consentCheckbox.checked;
+        startBtn.disabled = !valid;
+    }
+
+    firstNameInput.addEventListener('input', checkFormValidity);
+    lastNameInput.addEventListener('input', checkFormValidity);
+    consentCheckbox.addEventListener('change', checkFormValidity);
+
+    // Модальное окно ПДн
+    const privacyModal = document.getElementById('privacyModal');
+    document.getElementById('privacyLink').addEventListener('click', e => {
+        e.preventDefault();
+        privacyModal.classList.remove('hidden');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+        privacyModal.classList.add('hidden');
+    });
+
     async function saveToGoogleSheets(scoreValue, totalValue, percentValue) {
         try {
             await fetch(GOOGLE_SCRIPT_URL, {
@@ -445,179 +985,298 @@
                     percent: percentValue
                 })
             });
-        } catch(e) {}
-    }
-    
-    function renderWord(){
-        wordBox.innerHTML = "";
-        wordBox.classList.remove("correct","wrong");
-        let wd = gameWords[cur];
-        if(wd.category){
-            let catDiv = document.createElement("div");
-            catDiv.className = "word-category";
-            catDiv.innerText = wd.category;
-            wordBox.appendChild(catDiv);
+        } catch (e) {
+            console.warn('Ошибка отправки статистики:', e);
         }
-        let mainDiv = document.createElement("div");
-        mainDiv.className = "word-main";
-        for(let ch of wd.display){
-            if(vowels.has(ch)){
-                let span = document.createElement("span");
-                span.textContent = ch;
-                span.className = "clickable-letter";
-                span.onclick = (function(letter){ return function(){ checkAnswer(letter); }; })(ch);
-                mainDiv.appendChild(span);
-            } else {
-                mainDiv.appendChild(document.createTextNode(ch));
+    }
+
+    function renderWord() {
+        wordBox.innerHTML = "";
+        wordBox.classList.remove("correct", "wrong");
+        const wd = gameWords[cur];
+
+        if (wd.category || wd.note) {
+            const badgesRow = document.createElement("div");
+            badgesRow.className = "badges-row";
+            if (wd.category) {
+                const catDiv = document.createElement("span");
+                catDiv.className = "word-category";
+                catDiv.textContent = wd.category;
+                badgesRow.appendChild(catDiv);
             }
+            if (wd.note) {
+                const noteDiv = document.createElement("span");
+                noteDiv.className = "word-note";
+                noteDiv.textContent = "значение: " + wd.note;
+                badgesRow.appendChild(noteDiv);
+            }
+            wordBox.appendChild(badgesRow);
+        }
+
+        const mainDiv = document.createElement("div");
+        mainDiv.className = "word-main";
+
+        for (let i = 0; i < wd.display.length; i++) {
+            const ch = wd.display[i];
+            const span = document.createElement("span");
+            span.textContent = ch;
+            span.dataset.index = i;
+
+            if (VOWELS.has(ch)) {
+                span.className = "letter-unit clickable-letter";
+                span.addEventListener('click', () => checkAnswer(i));
+            } else {
+                span.className = "letter-unit";
+            }
+            mainDiv.appendChild(span);
         }
         wordBox.appendChild(mainDiv);
     }
-    
-    function checkAnswer(clicked){
-        if(!active || answered) return;
-        let isCorrect = (clicked.toLowerCase() === gameWords[cur].correctVowel);
-        if(isCorrect){
-            correctCount++;
-            wordBox.classList.add("correct");
-            infoMsg.innerHTML = "✅ ВЕРНО! +1 балл";
+
+    function updateStreakUI() {
+        if (streak >= 2) {
+            streakBadge.textContent = `🔥 Серия: ${streak}`;
+            streakBadge.classList.remove("hidden", "pop");
+            void streakBadge.offsetWidth; // перезапуск анимации
+            streakBadge.classList.add("pop");
         } else {
-            wordBox.classList.add("wrong");
-            infoMsg.innerHTML = `❌ ОШИБКА! Правильно: буква «${gameWords[cur].correctVowel.toUpperCase()}»`;
+            streakBadge.classList.add("hidden");
         }
-        hintDiv.innerHTML = isCorrect ? `Ударение на ${gameWords[cur].correctVowel.toUpperCase()}` : `${gameWords[cur].original} → ударение на ${gameWords[cur].correctVowel.toUpperCase()}`;
-        scoreSpan.innerText = correctCount;
-        answered = true;
-        document.querySelectorAll(".clickable-letter").forEach(el => {
-            el.style.pointerEvents = "none";
-            el.style.cursor = "default";
-        });
     }
-    
-    function nextWordStep(){
-        if(!active) return;
-        if(!answered){
-            infoMsg.innerHTML = "⚠️ Сначала поставьте ударение!";
+
+    function checkAnswer(clickedIndex) {
+        if (!active || answered) return;
+        answered = true;
+
+        const wd = gameWords[cur];
+        const isCorrect = (clickedIndex === wd.correctIndex);
+        const letterSpans = wordBox.querySelectorAll(".clickable-letter");
+
+        letterSpans.forEach(el => {
+            const idx = parseInt(el.dataset.index, 10);
+            el.classList.add("disabled-letter");
+            if (idx === wd.correctIndex) {
+                el.classList.add("is-correct-choice");
+            } else if (idx === clickedIndex && !isCorrect) {
+                el.classList.add("is-wrong-choice");
+            }
+        });
+
+        if (isCorrect) {
+            correctCount++;
+            streak++;
+            wordBox.classList.add("correct");
+            infoMsg.textContent = "✅ ВЕРНО! Отличное знание орфоэпии!";
+            hintDiv.innerHTML = `Норма произношения: <strong>${wd.accented}</strong>`;
+        } else {
+            streak = 0;
+            mistakes.push(wd);
+            wordBox.classList.add("wrong");
+            infoMsg.textContent = `❌ ОШИБКА! Ударная гласная — «${wd.correctVowel}»`;
+            hintDiv.innerHTML = `Запомните правильный вариант: <strong>${wd.accented}</strong>`;
+        }
+
+        updateStreakUI();
+        scoreSpan.textContent = correctCount;
+        nextBtn.classList.add("ready-next");
+
+        // Обновляем прогресс-бар
+        const progressPercent = Math.round(((cur + 1) / gameWords.length) * 100);
+        progressFill.style.width = progressPercent + "%";
+    }
+
+    function nextWordStep() {
+        if (!active) return;
+        if (!answered) {
+            infoMsg.textContent = "⚠️ Сначала выберите ударную гласную в слове!";
             return;
         }
-        if(cur+1 < gameWords.length){
+        if (cur + 1 < gameWords.length) {
             cur++;
-            answered = false;
             updateUI();
         } else {
             finishGame();
         }
     }
-    
-    function updateUI(){
-        renderWord();
+
+    function updateUI() {
         answered = false;
-        infoMsg.innerHTML = "👇 нажми на УДАРНУЮ гласную";
-        hintDiv.innerHTML = "";
-        idxSpan.innerText = cur+1;
-        scoreSpan.innerText = correctCount;
-        document.querySelectorAll(".clickable-letter").forEach(el => {
-            el.style.pointerEvents = "auto";
-            el.style.cursor = "pointer";
-        });
+        nextBtn.classList.remove("ready-next");
+        nextBtn.textContent = (cur + 1 === gameWords.length) ? "🏆 РЕЗУЛЬТАТЫ" : "➡️ СЛЕДУЮЩЕЕ";
+        renderWord();
+        infoMsg.textContent = "👇 Нажмите на УДАРНУЮ гласную букву";
+        hintDiv.textContent = "";
+        idxSpan.textContent = cur + 1;
+        scoreSpan.textContent = correctCount;
+        progressFill.style.width = Math.round((cur / gameWords.length) * 100) + "%";
     }
-    
-    async function finishGame(){
+
+    async function finishGame() {
+        if (!active) return;
         active = false;
-        const percent = Math.round((correctCount / gameWords.length) * 100);
-        await saveToGoogleSheets(correctCount, gameWords.length, percent);
-        showCertificate();
+        const answeredTotal = cur + (answered ? 1 : 0);
+        const totalForCalc = answeredTotal > 0 ? gameWords.length : gameWords.length;
+        const percent = Math.round((correctCount / totalForCalc) * 100);
+
+        saveToGoogleSheets(correctCount, totalForCalc, percent);
+        showCertificate(percent);
+        renderMistakes();
+
         gameDiv.classList.add("hidden");
         finalDiv.classList.remove("hidden");
-        confettiEffect();
+        if (percent >= 60) confettiEffect();
     }
-    
-    function showCertificate(){
-        let percent = Math.round((correctCount / gameWords.length) * 100);
-        let grade = percent>=100 ? "🌟 ОТЛИЧНО" : (percent>=80 ? "📚 ХОРОШО" : (percent>=60 ? "👍 УДОВЛЕТВОРИТЕЛЬНО" : "📖 ПОПРОБУЙТЕ ЕЩЁ"));
-        let html = `<div class="certificate" id="certForDownload"><h3>⚜️ СЕРТИФИКАТ ⚜️</h3><div class="cert-title">АКЦЕНТОЛОГИЧЕСКИЙ ДИКТАНТ</div><div class="recipient">${userName} ${userLastName}</div><div class="score-text">успешно прошёл(ла) тестирование по русской орфоэпии<br>набрал(а) <span class="score-value">${correctCount} из ${gameWords.length} баллов</span> (${percent}%)</div><div class="score-text">${grade}</div><div class="org-name">ГБУК РМЭ «Республиканский центр русской культуры»</div><div class="year">г. Йошкар-Ола, 2026 год</div><div class="real-stamp" style="background-image: url('ПЕЧАТЬ.png')"></div></div>`;
-        document.getElementById("certificateContainer").innerHTML = html;
+
+    function showCertificate(percent) {
+        let grade = "📖 РЕКОМЕНДУЕМ ПОТРЕНИРОВАТЬСЯ";
+        if (percent === 100) grade = "🌟 БЕЗУПРЕЧНЫЙ РЕЗУЛЬТАТ";
+        else if (percent >= 85) grade = "🏆 ОТЛИЧНО";
+        else if (percent >= 65) grade = "📚 ХОРОШО";
+        else if (percent >= 50) grade = "👍 УДОВЛЕТВОРИТЕЛЬНО";
+
+        const safeName = `${userName} ${userLastName}`.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+        document.getElementById("certificateContainer").innerHTML = `
+            <div class="certificate" id="certForDownload">
+                <div class="cert-header-org">ГБУК РМЭ «Республиканский центр русской культуры»</div>
+                <h3>СЕРТИФИКАТ</h3>
+                <div class="cert-title">АКЦЕНТОЛОГИЧЕСКИЙ ДИКТАНТ</div>
+                <div class="cert-body-text">Настоящим удостоверяется, что</div>
+                <div class="recipient">${safeName}</div>
+                <div class="score-text">
+                    успешно прошёл(ла) онлайн-проверку знаний русской орфоэпии<br>
+                    с результатом <span class="score-value">${correctCount} из ${gameWords.length}</span> (${percent}%)
+                </div>
+                <div class="cert-grade">${grade}</div>
+                <div class="cert-footer">г. Йошкар-Ола • 2026 год</div>
+                <div class="real-stamp" style="background-image: url('ПЕЧАТЬ.png')"></div>
+            </div>
+        `;
     }
-    
-    function confettiEffect(){
-        for(let i=0;i<40;i++){
-            let d = document.createElement("div");
-            d.style.position = "fixed";
-            d.style.width = Math.random()*8+4 + "px";
-            d.style.height = d.style.width;
-            d.style.backgroundColor = ["#ff0000","#00ff00","#ffaa00","#ff44cc"][Math.floor(Math.random()*4)];
-            d.style.left = Math.random()*100 + "%";
-            d.style.top = "-20px";
-            d.style.borderRadius = "50%";
-            d.style.pointerEvents = "none";
-            d.style.zIndex = "9999";
+
+    function renderMistakes() {
+        const wrapper = document.getElementById("mistakesWrapper");
+        const list = document.getElementById("mistakesList");
+        list.classList.add("hidden");
+
+        if (mistakes.length === 0) {
+            wrapper.classList.add("hidden");
+            return;
+        }
+
+        wrapper.classList.remove("hidden");
+        list.innerHTML = `<h4>Слова, в которых были допущены ошибки (${mistakes.length}):</h4>` +
+            mistakes.map(m => `
+                <div class="mistake-item">
+                    <span>${m.category || 'Слово'}${m.note ? ` (${m.note})` : ''}</span>
+                    <span class="mistake-right">${m.accented}</span>
+                </div>
+            `).join('');
+    }
+
+    document.getElementById("toggleMistakesBtn").addEventListener("click", () => {
+        const list = document.getElementById("mistakesList");
+        list.classList.toggle("hidden");
+    });
+
+    function confettiEffect() {
+        const colors = ["#c59648", "#8b3324", "#2e7d32", "#f5b041", "#e74c3c"];
+        for (let i = 0; i < 45; i++) {
+            const d = document.createElement("div");
+            const size = Math.random() * 8 + 5;
+            d.style.cssText = `
+                position: fixed;
+                width: ${size}px;
+                height: ${size}px;
+                background: ${colors[Math.floor(Math.random() * colors.length)]};
+                left: ${Math.random() * 100}vw;
+                top: -15px;
+                border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                pointer-events: none;
+                z-index: 9999;
+            `;
             document.body.appendChild(d);
-            let start = performance.now();
-            let dur = 1500 + Math.random()*1000;
-            let leftPos = parseFloat(d.style.left);
-            function animate(now){
-                let progress = Math.min((now-start)/dur, 1);
-                d.style.top = progress * window.innerHeight + 20 + "px";
-                d.style.left = leftPos + Math.sin(progress * Math.PI * 3) * 25 + "px";
-                d.style.opacity = 1 - progress;
-                if(progress < 1) requestAnimationFrame(animate);
+            const start = performance.now();
+            const dur = 1600 + Math.random() * 1200;
+            const drift = (Math.random() - 0.5) * 120;
+
+            function animate(now) {
+                const p = Math.min((now - start) / dur, 1);
+                d.style.transform = `translate(${Math.sin(p * 6) * 20 + drift * p}px, ${p * 105}vh) rotate(${p * 540}deg)`;
+                d.style.opacity = String(1 - p);
+                if (p < 1) requestAnimationFrame(animate);
                 else d.remove();
             }
             requestAnimationFrame(animate);
         }
     }
-    
-    function startGame(){
-        let firstName = document.getElementById("firstName").value.trim();
-        let lastName = document.getElementById("lastName").value.trim();
-        if(!firstName || !lastName){
-            alert("Введите имя и фамилию");
-            return;
-        }
-        if(!consentCheckbox.checked){
-            alert("Необходимо согласие на обработку персональных данных");
-            return;
-        }
+
+    function startGame() {
+        const firstName = firstNameInput.value.trim();
+        const lastName = lastNameInput.value.trim();
+        if (!firstName || !lastName || !consentCheckbox.checked) return;
+
         userName = firstName;
         userLastName = lastName;
-        gameWords = getRandomWords(30);
+        gameWords = getRandomWords(selectedWordCount);
+        mistakes = [];
         cur = 0;
         correctCount = 0;
+        streak = 0;
         active = true;
         answered = false;
-        totalSpan.innerText = gameWords.length;
+
+        totalSpan.textContent = gameWords.length;
+        updateStreakUI();
         nameDiv.classList.add("hidden");
+        finalDiv.classList.add("hidden");
         gameDiv.classList.remove("hidden");
         updateUI();
     }
-    
-    async function downloadCertificate(){
-        let el = document.getElementById("certForDownload");
-        if(!el) return;
-        let canvas = await html2canvas(el, { scale: 2, backgroundColor: "#fff8e7" });
-        let link = document.createElement("a");
-        link.download = `certificate_${userName}_${userLastName}_2026.png`;
-        link.href = canvas.toDataURL();
-        link.click();
+
+    async function downloadCertificate() {
+        const el = document.getElementById("certForDownload");
+        if (!el) return;
+        const btn = document.getElementById("downloadCertBtn");
+        const oldText = btn.textContent;
+        btn.textContent = "⏳ Формирование...";
+        btn.disabled = true;
+
+        try {
+            const canvas = await html2canvas(el, {
+                scale: 2,
+                backgroundColor: "#fffdf5",
+                useCORS: true
+            });
+            const link = document.createElement("a");
+            link.download = `Сертификат_РЦРК_${userLastName}_${userName}_2026.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        } finally {
+            btn.textContent = oldText;
+            btn.disabled = false;
+        }
     }
-    
-    function fullReset(){
+
+    function fullReset() {
         finalDiv.classList.add("hidden");
         nameDiv.classList.remove("hidden");
-        document.getElementById("firstName").value = "";
-        document.getElementById("lastName").value = "";
-        consentCheckbox.checked = false;
-        checkFormValidity();
     }
-    
-    // Назначаем обработчики
-    document.getElementById("startGameBtn").onclick = startGame;
-    nextBtn.onclick = nextWordStep;
-    finishBtn.onclick = finishGame;
-    downloadBtn.onclick = downloadCertificate;
-    restartBtn.onclick = fullReset;
-    
-    // Инициализация формы
+
+    // Управление с клавиатуры (Enter / Пробел для перехода к следующему слову)
+    document.addEventListener("keydown", e => {
+        if (active && answered && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            nextWordStep();
+        }
+    });
+
+    startBtn.addEventListener("click", startGame);
+    nextBtn.addEventListener("click", nextWordStep);
+    finishBtn.addEventListener("click", finishGame);
+    document.getElementById("downloadCertBtn").addEventListener("click", downloadCertificate);
+    document.getElementById("restartFromFinalBtn").addEventListener("click", fullReset);
+
     checkFormValidity();
 })();
 </script>
